@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6",
-      "source": {
-        "revision": "bde021a845d24f51daeeeb4a4776f4ad5264a052",
-        "path": "README.md",
-        "sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f",
-        "authors": [
-          "Jacek Szymkowiak"
-        ],
-        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines three and four, conjectured equality with the least diameter of a prime cube.",
-        "prior_credit": "Jacek Szymkowiak proposed this equality. The prime tuples conjecture of Hardy and Littlewood would imply it. Fran Suskovic Stipanovic and Volkopat addressed the necessary residue condition."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nConsider all sets $B$ of $n$ positive integers with $|H(B)|=2^n$ for which there exists an integer $m$ such that every element of $m+H(B)$ is a prime strictly greater than $2^n$. For every $n\\ge1$, is the least diameter of these prime cubes attained and equal to $a(n)$?",
@@ -35,7 +23,43 @@
           "title": "每一维的素数希尔伯特立方体都能达到可容许的最小直径吗",
           "value": "问题只要求每一维存在一个最优素数立方体，无须每个可容许图案都有无穷多个素数平移。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All primes must strictly exceed the number of vertices. The two minimizing sets of axes may differ. No prime tuples conjecture is assumed.",
+        "correspondence": {
+          "conclusion": "The two classes have an attained common minimum in each positive dimension.",
+          "correspondence": "There is one common diameter with separate witnesses and lower bounds for both classes. The shift is natural because the empty subset forces it to be prime. Translation preserves diameter.",
+          "definitions": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+          "hypotheses": "The empty sum is $0$. Axes are distinct positive integers, listed in increasing order. A missing residue may depend on $p$.",
+          "reviewer": "site-review-53Sek-Kc3Gz7OWfGTeWkC6rohgZxVHK71JyQxO-Bth4",
+          "scope": "All primes must strictly exceed the number of vertices. The two minimizing sets of axes may differ. No prime tuples conjecture is assumed.",
+          "source_statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nConsider all sets $B$ of $n$ positive integers with $|H(B)|=2^n$ for which there exists an integer $m$ such that every element of $m+H(B)$ is a prime strictly greater than $2^n$. For every $n\\ge1$, is the least diameter of these prime cubes attained and equal to $a(n)$?"
+        },
+        "dependencies": "Finite sets, power sets, finite sums, primality and remainders.",
+        "domains": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+        "evidence": {
+          "audit_sha256": "2154458f829c069bdecb7eacaa89fc874700d6a7cc76e86ca92cac6373e28d19",
+          "owner_pull_request": 1,
+          "proposal_sha256": "288cb7a1234e3ddea5ee97968b43c9e1f1975bb1e5e9def07b8ac3b82f1f1903"
+        },
+        "nonvacuity": "The two axes of lengths two and six give four distinct offsets that become prime after a shift of five.",
+        "preparer": "site-publication-bde021a845d24f51daeeeb4a4776f4ad5264a052",
+        "reviewer": "site-review-53Sek-Kc3Gz7OWfGTeWkC6rohgZxVHK71JyQxO-Bth4",
+        "source_sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f",
+        "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6"
+      },
+      "source": {
+        "authors": [
+          "Jacek Szymkowiak"
+        ],
+        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines three and four, conjectured equality with the least diameter of a prime cube.",
+        "path": "README.md",
+        "prior_credit": "Jacek Szymkowiak proposed this equality. The prime tuples conjecture of Hardy and Littlewood would imply it. Fran Suskovic Stipanovic and Volkopat addressed the necessary residue condition.",
+        "revision": "bde021a845d24f51daeeeb4a4776f4ad5264a052",
+        "sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f"
+      },
+      "state": "ready",
+      "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6"
     }
   }
 }
