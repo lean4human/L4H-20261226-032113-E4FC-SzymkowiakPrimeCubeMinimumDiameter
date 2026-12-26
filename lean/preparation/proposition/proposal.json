@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integers s(1) < ... < s(n)",
+      "id": "axes",
+      "lean_fragment": "A.card = n ∧ 0 ∉ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subset sums",
+      "id": "sums",
+      "lean_fragment": "A.powerset.image (fun T => ∑ x ∈ T, x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all 2^n subset sums are distinct",
+      "id": "distinct",
+      "lean_fragment": "(cubeSums A).card = 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime p, they miss at least one residue class modulo p",
+      "id": "admissible",
+      "lean_fragment": "∀ p : ℕ, p.Prime → ∃ r < p, ∀ h ∈ cubeSums A, h % p ≠ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s(1) + ... + s(n)",
+      "id": "width",
+      "lean_fragment": "∑ x ∈ A, x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "dimension n",
+      "id": "positive",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primes, all greater than 2^n",
+      "id": "prime",
+      "lean_fragment": "∃ m : ℕ, ∀ h ∈ cubeSums A, (m + h).Prime ∧ 2 ^ n < m + h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Minimum diameter",
+      "id": "admissibleattained",
+      "lean_fragment": "∃ A : Finset ℕ, cubeAdmissible n A ∧ cubeWidth A = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least",
+      "id": "admissibleleast",
+      "lean_fragment": "∀ A : Finset ℕ, cubeAdmissible n A → d ≤ cubeWidth A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest possible diameter",
+      "id": "primeattained",
+      "lean_fragment": "∃ B : Finset ℕ, primeCubeAxes n B ∧ cubeWidth B = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest possible diameter",
+      "id": "primeleast",
+      "lean_fragment": "∀ B : Finset ℕ, primeCubeAxes n B → d ≤ cubeWidth B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bde021a845d24f51daeeeb4a4776f4ad5264a052",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for one optimal prime cube per dimension. It does not require infinitely many shifts of every admissible pattern.",
+      "credit": "Jacek Szymkowiak proposed this equality. The prime tuples conjecture of Hardy and Littlewood would imply it. Fran Suskovic Stipanovic and Volkopat addressed the necessary residue condition.",
+      "motivation": "Local tests exclude many patterns. Can primes realize a shortest pattern in every dimension?",
+      "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nConsider all sets $B$ of $n$ positive integers with $|H(B)|=2^n$ for which there exists an integer $m$ such that every element of $m+H(B)$ is a prime strictly greater than $2^n$. For every $n\\ge1$, is the least diameter of these prime cubes attained and equal to $a(n)$?",
+      "title": "Do prime Hilbert cubes attain the minimum admissible diameter in every dimension"
+    },
+    "zh": {
+      "contribution": "问题只要求每一维存在一个最优素数立方体，无须每个可容许图案都有无穷多个素数平移。",
+      "credit": "Jacek Szymkowiak 提出了这个等式。哈代与李特尔伍德的素数组猜想可推出它。Fran Suskovic Stipanovic 和 Volkopat 研究了必要的剩余类条件。",
+      "motivation": "同余条件排除了许多图案。每一维是否都能用素数实现一种最短图案？",
+      "statement": "设 $n\\ge1$，$A$ 是由 $n$ 个正整数组成的集合。记 $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$，要求 $|H(A)|=2^n$。若对每个素数 $p$，$H(A)$ 至少漏掉一个模 $p$ 的剩余类，就称这个立方体可容许。记这类可容许立方体的最小直径 $\\sum_{x\\in A}x$ 为 $a(n)$。\n\n考虑由 $n$ 个正整数组成的集合 $B$，要求 $|H(B)|=2^n$，且存在整数 $m$ 使 $m+H(B)$ 的每个元素都是严格大于 $2^n$ 的素数。对每个 $n\\ge1$，这样的素数立方体是否都能取得最小直径，且该最小直径等于 $a(n)$？",
+      "title": "每一维的素数希尔伯特立方体都能达到可容许的最小直径吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-032113-E4FC-SzymkowiakPrimeCubeMinimumDiameter",
+  "review_scope": {
+    "boundary_cases": "All primes must strictly exceed the number of vertices. The two minimizing sets of axes may differ. No prime tuples conjecture is assumed.",
+    "correspondence": {
+      "conclusion": "The two classes have an attained common minimum in each positive dimension.",
+      "correspondence": "There is one common diameter with separate witnesses and lower bounds for both classes. The shift is natural because the empty subset forces it to be prime. Translation preserves diameter.",
+      "definitions": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+      "hypotheses": "The empty sum is $0$. Axes are distinct positive integers, listed in increasing order. A missing residue may depend on $p$.",
+      "reviewer": "site-review-53Sek-Kc3Gz7OWfGTeWkC6rohgZxVHK71JyQxO-Bth4",
+      "scope": "All primes must strictly exceed the number of vertices. The two minimizing sets of axes may differ. No prime tuples conjecture is assumed.",
+      "source_statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nConsider all sets $B$ of $n$ positive integers with $|H(B)|=2^n$ for which there exists an integer $m$ such that every element of $m+H(B)$ is a prime strictly greater than $2^n$. For every $n\\ge1$, is the least diameter of these prime cubes attained and equal to $a(n)$?"
+    },
+    "dependencies": "Finite sets, power sets, finite sums, primality and remainders.",
+    "domains": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+    "nonvacuity": "The two axes of lengths two and six give four distinct offsets that become prime after a shift of five.",
+    "preparer": "site-publication-bde021a845d24f51daeeeb4a4776f4ad5264a052",
+    "reviewer": "site-review-53Sek-Kc3Gz7OWfGTeWkC6rohgZxVHK71JyQxO-Bth4",
+    "source_sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f",
+    "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jacek Szymkowiak"
+    ],
+    "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines three and four, conjectured equality with the least diameter of a prime cube.",
+    "path": "README.md",
+    "prior_credit": "Jacek Szymkowiak proposed this equality. The prime tuples conjecture of Hardy and Littlewood would imply it. Fran Suskovic Stipanovic and Volkopat addressed the necessary residue condition.",
+    "revision": "bde021a845d24f51daeeeb4a4776f4ad5264a052",
+    "sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f"
+  },
+  "source_digest": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f",
+  "sources": {
+    "README.md": {
+      "sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef cubeSums (A : Finset ℕ) : Finset ℕ :=\n  A.powerset.image (fun T => ∑ x ∈ T, x)\n\ndef cubeAxes (n : ℕ) (A : Finset ℕ) : Prop :=\n  A.card = n ∧ 0 ∉ A ∧ (cubeSums A).card = 2 ^ n\n\ndef cubeAdmissible (n : ℕ) (A : Finset ℕ) : Prop :=\n  cubeAxes n A ∧ ∀ p : ℕ, p.Prime → ∃ r < p, ∀ h ∈ cubeSums A, h % p ≠ r\n\ndef cubeWidth (A : Finset ℕ) : ℕ := ∑ x ∈ A, x\n\ndef primeCubeAxes (n : ℕ) (A : Finset ℕ) : Prop :=\n  cubeAxes n A ∧ ∃ m : ℕ, ∀ h ∈ cubeSums A, (m + h).Prime ∧ 2 ^ n < m + h\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ d : ℕ,\n    (∃ A : Finset ℕ, cubeAdmissible n A ∧ cubeWidth A = d) ∧\n    (∀ A : Finset ℕ, cubeAdmissible n A → d ≤ cubeWidth A) ∧\n    (∃ B : Finset ℕ, primeCubeAxes n B ∧ cubeWidth B = d) ∧\n    ∀ B : Finset ℕ, primeCubeAxes n B → d ≤ cubeWidth B\n",
+    "state": "preparing",
+    "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6"
+  },
+  "target_id": "proposition"
+}
