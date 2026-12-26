@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-032113-E4FC-SzymkowiakPrimeCubeMinimumDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3e81d1232547fa269dc116b51639d9e6c653400c82af25fb6967b9942099aef6",
+      "source": {
+        "revision": "bde021a845d24f51daeeeb4a4776f4ad5264a052",
+        "path": "README.md",
+        "sha256": "12482ca5e1933e059fad4c407b1c70269c54a298032865e621d480d45df90e6f",
+        "authors": [
+          "Jacek Szymkowiak"
+        ],
+        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines three and four, conjectured equality with the least diameter of a prime cube.",
+        "prior_credit": "Jacek Szymkowiak proposed this equality. The prime tuples conjecture of Hardy and Littlewood would imply it. Fran Suskovic Stipanovic and Volkopat addressed the necessary residue condition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nConsider all sets $B$ of $n$ positive integers with $|H(B)|=2^n$ for which there exists an integer $m$ such that every element of $m+H(B)$ is a prime strictly greater than $2^n$. For every $n\\ge1$, is the least diameter of these prime cubes attained and equal to $a(n)$?",
+          "title": "Do prime Hilbert cubes attain the minimum admissible diameter in every dimension",
+          "value": "The question asks for one optimal prime cube per dimension. It does not require infinitely many shifts of every admissible pattern."
+        },
+        "zh": {
+          "statement": "设 $n\\ge1$，$A$ 是由 $n$ 个正整数组成的集合。记 $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$，要求 $|H(A)|=2^n$。若对每个素数 $p$，$H(A)$ 至少漏掉一个模 $p$ 的剩余类，就称这个立方体可容许。记这类可容许立方体的最小直径 $\\sum_{x\\in A}x$ 为 $a(n)$。\n\n考虑由 $n$ 个正整数组成的集合 $B$，要求 $|H(B)|=2^n$，且存在整数 $m$ 使 $m+H(B)$ 的每个元素都是严格大于 $2^n$ 的素数。对每个 $n\\ge1$，这样的素数立方体是否都能取得最小直径，且该最小直径等于 $a(n)$？",
+          "title": "每一维的素数希尔伯特立方体都能达到可容许的最小直径吗",
+          "value": "问题只要求每一维存在一个最优素数立方体，无须每个可容许图案都有无穷多个素数平移。"
+        }
+      }
+    }
+  }
 }
